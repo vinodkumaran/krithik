@@ -294,6 +294,15 @@ export const routes: RouteEntry[] = [
       'Discover the rich historical legacy of Arulmigu Dhandayuthapani Swamy Temple — one of the six abodes of Lord Murugan.',
   },
   {
+    path: '/blog/palani-to-kodaikanal-tour',
+    category: 'blog-post',
+    priority: 0.7,
+    changefreq: 'monthly',
+    title: 'Palani to Kodaikanal Tour – 3 Days / 2 Nights Itinerary | Krithik Tours & Travels',
+    description:
+      'Day-by-day Palani to Kodaikanal tour: 3 days and 2 nights with Murugan temple darshan, the ghat drive, lake boating, Coaker\'s Walk and Pillar Rocks. Sedan or Innova with driver; tolls included.',
+  },
+  {
     path: '/blog/hill-stations/kodaikanal-travel-guide',
     category: 'blog-post',
     priority: 0.7,

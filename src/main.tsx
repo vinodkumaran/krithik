@@ -31,6 +31,7 @@ import PalaniTouristPlaces from './pages/PalaniTouristPlaces.jsx';
 import ArupadaiVeeduTour from './pages/ArupadaiVeeduTour.tsx';
 import BlogIndex from './pages/BlogIndex.tsx';
 import PalaniTempleHistory from './pages/blog/PalaniTempleHistory.tsx';
+import PalaniToKodaikanalTour from './pages/blog/PalaniToKodaikanalTour.tsx';
 import KodaikanalTravelGuide from './pages/blog/KodaikanalTravelGuide.tsx';
 import YercaudTravelGuide from './pages/blog/YercaudTravelGuide.tsx';
 import MunnarTravelGuide from './pages/blog/MunnarTravelGuide.tsx';
@@ -83,6 +84,7 @@ createRoot(document.getElementById('root')!).render(
         <Route path="/arupadai-veedu-murugan-temple-tour" element={<ArupadaiVeeduTour />} />
         <Route path="/blog" element={<BlogIndex />} />
         <Route path="/blog/palani-temple-history" element={<PalaniTempleHistory />} />
+        <Route path="/blog/palani-to-kodaikanal-tour" element={<PalaniToKodaikanalTour />} />
         <Route path="/blog/hill-stations/kodaikanal-travel-guide" element={<KodaikanalTravelGuide />} />
         <Route path="/blog/hill-stations/yercaud-travel-guide" element={<YercaudTravelGuide />} />
         <Route path="/blog/hill-stations/munnar-travel-guide" element={<MunnarTravelGuide />} />
