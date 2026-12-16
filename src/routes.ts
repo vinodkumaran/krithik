@@ -402,6 +402,15 @@ export const routes: RouteEntry[] = [
       'Plan the perfect Kodaikanal weekend getaway with our detailed 3 days 2 nights itinerary — Kodai Lake, Pillar Rocks, Berijam Lake, and more.',
   },
   {
+    path: '/blog/itineraries/palani-to-kodaikanal-3-days-2-nights-itinerary',
+    category: 'blog-post',
+    priority: 0.7,
+    changefreq: 'monthly',
+    title: 'Palani to Kodaikanal: 3 Days / 2 Nights Itinerary | Krithik Tours & Travels',
+    description:
+      'Day-by-day Palani to Kodaikanal itinerary for 3 days and 2 nights: temple darshan, ghat drive, lake, Pillar Rocks, and Guna Cave. Sedan or Innova with driver. Call +91 8925001292.',
+  },
+  {
     path: '/blog/itineraries/yercaud-2-days-1-night-itinerary',
     category: 'blog-post',
     priority: 0.7,
