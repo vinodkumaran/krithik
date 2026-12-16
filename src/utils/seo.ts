@@ -8,32 +8,8 @@ interface SeoOptions {
   image?: string;
   breadcrumbs?: BreadcrumbItem[];
   additionalSchemas?: object[];
-}
-
-function upsertMetaTag(selector: string, attr: string, value: string, createAttrs?: Record<string, string>) {
-  let el = document.head.querySelector(selector) as HTMLMetaElement | null;
-  if (!el) {
-    el = document.createElement('meta');
-    if (createAttrs) {
-      Object.entries(createAttrs).forEach(([k, v]) => el!.setAttribute(k, v));
-    }
-    document.head.appendChild(el);
-  }
-  el.setAttribute(attr, value);
-}
-
-function upsertLinkTag(rel: string, href: string) {
-  let el = document.head.querySelector(`link[rel="${rel}"]`) as HTMLLinkElement | null;
-  if (!el) {
-    el = document.createElement('link');
-    el.setAttribute('rel', rel);
-    document.head.appendChild(el);
-  }
-  el.setAttribute('href', href);
-}
-
-function upsertTitle(title: string) {
-  document.title = title;
+  ogType?: 'website' | 'article';
+  publishedTime?: string;
 }
 
 function upsertJsonLd(id: string, schema: object) {
@@ -98,54 +74,126 @@ function buildWebPageSchema(opts: {
   };
 }
 
+function rememberMeta(selector: string, attr: string, value: string, createAttrs?: Record<string, string>) {
+  let el = document.head.querySelector(selector) as HTMLMetaElement | null;
+  let created = false;
+  if (!el) {
+    el = document.createElement('meta');
+    if (createAttrs) {
+      Object.entries(createAttrs).forEach(([k, v]) => el!.setAttribute(k, v));
+    }
+    document.head.appendChild(el);
+    created = true;
+  }
+  const previous = el.getAttribute(attr);
+  el.setAttribute(attr, value);
+  return () => {
+    if (created) {
+      el!.remove();
+    } else if (previous === null) {
+      el!.removeAttribute(attr);
+    } else {
+      el!.setAttribute(attr, previous);
+    }
+  };
+}
+
+function rememberLink(rel: string, href: string) {
+  let el = document.head.querySelector(`link[rel="${rel}"]`) as HTMLLinkElement | null;
+  let created = false;
+  let previous: string | null = null;
+  if (!el) {
+    el = document.createElement('link');
+    el.setAttribute('rel', rel);
+    document.head.appendChild(el);
+    created = true;
+  } else {
+    previous = el.getAttribute('href');
+  }
+  el.setAttribute('href', href);
+  return () => {
+    if (created) {
+      el!.remove();
+    } else if (previous === null) {
+      el!.removeAttribute('href');
+    } else {
+      el!.setAttribute('href', previous);
+    }
+  };
+}
+
 export function useSeo(options: SeoOptions) {
+  const {
+    path,
+    title: titleOption,
+    description: descriptionOption,
+    image,
+    breadcrumbs: breadcrumbOption,
+    additionalSchemas,
+    ogType = 'website',
+    publishedTime,
+  } = options;
+
   useEffect(() => {
-    const route = getRouteByPath(options.path);
-    const title = options.title ?? route?.title ?? 'Krithik Tours & Travels';
-    const description = options.description ?? route?.description ?? '';
-    const canonicalUrl = `${BASE_URL}${options.path}`;
-    const imageUrl = options.image
-      ? options.image.startsWith('http')
-        ? options.image
-        : `${BASE_URL}${options.image}`
+    const previousTitle = document.title;
+    const restore: Array<() => void> = [];
+    const route = getRouteByPath(path);
+    const title = titleOption ?? route?.title ?? 'Krithik Tours & Travels';
+    const description = descriptionOption ?? route?.description ?? '';
+    const canonicalUrl = `${BASE_URL}${path}`;
+    const imageUrl = image
+      ? image.startsWith('http')
+        ? image
+        : `${BASE_URL}${image}`
       : `${BASE_URL}/krithik_travels_logo.png`;
 
-    upsertTitle(title);
-    upsertLinkTag('canonical', canonicalUrl);
+    document.title = title;
+    restore.push(rememberLink('canonical', canonicalUrl));
 
-    upsertMetaTag('meta[name="description"]', 'content', description);
-    upsertMetaTag('meta[name="robots"]', 'content', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
+    restore.push(rememberMeta('meta[name="description"]', 'content', description, { name: 'description' }));
+    restore.push(rememberMeta('meta[name="robots"]', 'content', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1', { name: 'robots' }));
 
-    upsertMetaTag('meta[property="og:title"]', 'content', title);
-    upsertMetaTag('meta[property="og:description"]', 'content', description);
-    upsertMetaTag('meta[property="og:url"]', 'content', canonicalUrl);
-    upsertMetaTag('meta[property="og:type"]', 'content', 'website');
-    upsertMetaTag('meta[property="og:image"]', 'content', imageUrl);
-    upsertMetaTag('meta[property="og:site_name"]', 'content', 'Krithik Tours & Travels');
+    restore.push(rememberMeta('meta[property="og:title"]', 'content', title, { property: 'og:title' }));
+    restore.push(rememberMeta('meta[property="og:description"]', 'content', description, { property: 'og:description' }));
+    restore.push(rememberMeta('meta[property="og:url"]', 'content', canonicalUrl, { property: 'og:url' }));
+    restore.push(rememberMeta('meta[property="og:type"]', 'content', ogType, { property: 'og:type' }));
+    restore.push(rememberMeta('meta[property="og:image"]', 'content', imageUrl, { property: 'og:image' }));
+    restore.push(rememberMeta('meta[property="og:site_name"]', 'content', 'Krithik Tours & Travels', { property: 'og:site_name' }));
 
-    upsertMetaTag('meta[name="twitter:card"]', 'content', 'summary_large_image');
-    upsertMetaTag('meta[name="twitter:title"]', 'content', title);
-    upsertMetaTag('meta[name="twitter:description"]', 'content', description);
-    upsertMetaTag('meta[name="twitter:image"]', 'content', imageUrl);
+    if (publishedTime) {
+      restore.push(rememberMeta('meta[property="article:published_time"]', 'content', publishedTime, { property: 'article:published_time' }));
+    }
 
-    const breadcrumbs = options.breadcrumbs ?? [
+    restore.push(rememberMeta('meta[name="twitter:card"]', 'content', 'summary_large_image', { name: 'twitter:card' }));
+    restore.push(rememberMeta('meta[name="twitter:title"]', 'content', title, { name: 'twitter:title' }));
+    restore.push(rememberMeta('meta[name="twitter:description"]', 'content', description, { name: 'twitter:description' }));
+    restore.push(rememberMeta('meta[name="twitter:image"]', 'content', imageUrl, { name: 'twitter:image' }));
+
+    const breadcrumbs = breadcrumbOption ?? [
       { name: 'Home', path: '/' },
-      { name: title, path: options.path },
+      { name: title, path },
     ];
 
+    const schemaIds = ['jsonld-breadcrumb', 'jsonld-webpage'];
     upsertJsonLd('jsonld-breadcrumb', buildBreadcrumbSchema(breadcrumbs));
     upsertJsonLd('jsonld-webpage', buildWebPageSchema({
-      path: options.path,
+      path,
       title,
       description,
       breadcrumbs,
-      image: options.image,
+      image,
     }));
 
-    if (options.additionalSchemas) {
-      options.additionalSchemas.forEach((schema, i) => {
-        upsertJsonLd(`jsonld-extra-${i}`, schema);
-      });
-    }
-  }, [options.path, options.title, options.description, options.image, options.breadcrumbs, options.additionalSchemas]);
+    additionalSchemas?.forEach((schema, i) => {
+      const id = `jsonld-extra-${i}`;
+      schemaIds.push(id);
+      upsertJsonLd(id, schema);
+    });
+
+    return () => {
+      document.title = previousTitle;
+      restore.forEach((undo) => undo());
+      schemaIds.forEach((id) => document.getElementById(id)?.remove());
+    };
+  }, [path, titleOption, descriptionOption, image, breadcrumbOption, additionalSchemas, ogType, publishedTime]);
 }

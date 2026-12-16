@@ -42,6 +42,7 @@ const urls = [
   { loc: '/blog/history-culture/munnar-history-culture', lastmod: '2026-08-03T00:22:54+01:00', priority: '0.6' },
   { loc: '/blog/history-culture/alleppey-history', lastmod: '2026-08-03T00:22:54+01:00', priority: '0.6' },
   { loc: '/blog/itineraries/kodaikanal-3-days-2-nights-itinerary', lastmod: '2026-08-03T00:22:54+01:00', priority: '0.6' },
+  { loc: '/blog/itineraries/palani-to-kodaikanal-3-days-2-nights-itinerary', lastmod: '2026-12-16T12:00:00+01:00', priority: '0.7' },
   { loc: '/blog/itineraries/yercaud-2-days-1-night-itinerary', lastmod: '2026-08-03T00:22:54+01:00', priority: '0.6' },
   { loc: '/blog/itineraries/alleppey-houseboat-2-days-1-night', lastmod: '2026-08-03T00:22:54+01:00', priority: '0.6' },
   { loc: '/blog/itineraries/mysore-3-days-itinerary', lastmod: '2026-08-03T00:22:54+01:00', priority: '0.6' },

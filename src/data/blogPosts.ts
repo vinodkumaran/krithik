@@ -21,6 +21,18 @@ export const blogCategories = [
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: 'palani-to-kodaikanal-3-days-2-nights-itinerary',
+    title: 'Palani to Kodaikanal: 3 Days / 2 Nights Itinerary',
+    excerpt:
+      'A timed 3 day, 2 night plan from Palani Railway Junction to Kodaikanal: Murugan temple darshan, the ghat drive, lake, Coaker’s Walk, Pillar Rocks, Guna Cave, and the return drop. Sedan or Innova with driver. Tolls included.',
+    category: 'itineraries',
+    date: 'December 16, 2026',
+    readTime: '6 min read',
+    image: '/palani-kodaikanal-3d2n-og.webp',
+    tags: ['Palani', 'Kodaikanal', 'Itinerary', '3 Days', 'Tamil Nadu'],
+    path: '/blog/itineraries/palani-to-kodaikanal-3-days-2-nights-itinerary',
+  },
+  {
     slug: 'kodaikanal-travel-guide',
     title: 'Kodaikanal Travel Guide: Best Hill Station in Tamil Nadu',
     excerpt:

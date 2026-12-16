@@ -43,6 +43,7 @@ import MysoreHistory from './pages/blog/MysoreHistory.tsx';
 import MunnarHistoryCulture from './pages/blog/MunnarHistoryCulture.tsx';
 import AlleppeyHistory from './pages/blog/AlleppeyHistory.tsx';
 import Kodaikanal3Days from './pages/blog/Kodaikanal3Days.tsx';
+import PalaniKodaikanalItinerary from './pages/blog/PalaniKodaikanalItinerary.tsx';
 import Yercaud2Days from './pages/blog/Yercaud2Days.tsx';
 import AlleppeyHouseboat2Days from './pages/blog/AlleppeyHouseboat2Days.tsx';
 import Mysore3Days from './pages/blog/Mysore3Days.tsx';
@@ -95,6 +96,7 @@ createRoot(document.getElementById('root')!).render(
         <Route path="/blog/history-culture/munnar-history-culture" element={<MunnarHistoryCulture />} />
         <Route path="/blog/history-culture/alleppey-history" element={<AlleppeyHistory />} />
         <Route path="/blog/itineraries/kodaikanal-3-days-2-nights-itinerary" element={<Kodaikanal3Days />} />
+        <Route path="/blog/itineraries/palani-to-kodaikanal-3-days-2-nights-itinerary" element={<PalaniKodaikanalItinerary />} />
         <Route path="/blog/itineraries/yercaud-2-days-1-night-itinerary" element={<Yercaud2Days />} />
         <Route path="/blog/itineraries/alleppey-houseboat-2-days-1-night" element={<AlleppeyHouseboat2Days />} />
         <Route path="/blog/itineraries/mysore-3-days-itinerary" element={<Mysore3Days />} />
