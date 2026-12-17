@@ -6,6 +6,9 @@ interface SeoOptions {
   title?: string;
   description?: string;
   image?: string;
+  imageAlt?: string;
+  ogType?: string;
+  publishedTime?: string;
   breadcrumbs?: BreadcrumbItem[];
   additionalSchemas?: object[];
 }
@@ -119,14 +122,29 @@ export function useSeo(options: SeoOptions) {
     upsertMetaTag('meta[property="og:title"]', 'content', title);
     upsertMetaTag('meta[property="og:description"]', 'content', description);
     upsertMetaTag('meta[property="og:url"]', 'content', canonicalUrl);
-    upsertMetaTag('meta[property="og:type"]', 'content', 'website');
+    upsertMetaTag('meta[property="og:type"]', 'content', options.ogType ?? 'website');
     upsertMetaTag('meta[property="og:image"]', 'content', imageUrl);
     upsertMetaTag('meta[property="og:site_name"]', 'content', 'Krithik Tours & Travels');
+    if (options.imageAlt) {
+      upsertMetaTag('meta[property="og:image:alt"]', 'content', options.imageAlt, { property: 'og:image:alt' });
+    }
 
     upsertMetaTag('meta[name="twitter:card"]', 'content', 'summary_large_image');
     upsertMetaTag('meta[name="twitter:title"]', 'content', title);
     upsertMetaTag('meta[name="twitter:description"]', 'content', description);
     upsertMetaTag('meta[name="twitter:image"]', 'content', imageUrl);
+    if (options.imageAlt) {
+      upsertMetaTag('meta[name="twitter:image:alt"]', 'content', options.imageAlt, { name: 'twitter:image:alt' });
+    }
+
+    const publishedMeta = document.head.querySelector('meta[property="article:published_time"]');
+    if (options.publishedTime) {
+      upsertMetaTag('meta[property="article:published_time"]', 'content', options.publishedTime, {
+        property: 'article:published_time',
+      });
+    } else if (publishedMeta) {
+      publishedMeta.remove();
+    }
 
     const breadcrumbs = options.breadcrumbs ?? [
       { name: 'Home', path: '/' },
@@ -147,5 +165,5 @@ export function useSeo(options: SeoOptions) {
         upsertJsonLd(`jsonld-extra-${i}`, schema);
       });
     }
-  }, [options.path, options.title, options.description, options.image, options.breadcrumbs, options.additionalSchemas]);
+  }, [options.path, options.title, options.description, options.image, options.imageAlt, options.ogType, options.publishedTime, options.breadcrumbs, options.additionalSchemas]);
 }

@@ -30,6 +30,7 @@ const urls = [
   { loc: '/hire', lastmod: '2026-08-03T00:22:54+01:00', priority: '1.0' },
   { loc: '/blog', lastmod: '2026-08-03T00:22:54+01:00', priority: '1.0' },
   { loc: '/blog/palani-temple-history', lastmod: '2026-08-03T00:22:54+01:00', priority: '0.8' },
+  { loc: '/blog/palani-to-kodaikanal-tour', lastmod: '2026-12-16T12:00:00+05:30', priority: '0.8' },
   { loc: '/blog/hill-stations/kodaikanal-travel-guide', lastmod: '2026-08-03T00:22:54+01:00', priority: '0.6' },
   { loc: '/blog/hill-stations/yercaud-travel-guide', lastmod: '2026-08-03T00:22:54+01:00', priority: '0.6' },
   { loc: '/blog/hill-stations/munnar-travel-guide', lastmod: '2026-08-03T00:22:54+01:00', priority: '0.6' },
